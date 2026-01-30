@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================
+       BASIC META
+  ========================== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =========================
+       SEO META
+  ========================== -->
+
+    <!-- Site Identity -->
+    <title>GrowHub – Learn. Earn. Grow.</title>
+
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+    <link rel="apple-touch-icon" href="/images/logo.png" />
+
+    <meta
+      name="description"
+      content="GrowHub is a student community helping learners explore freelancing, content creation, digital marketing, stock market, and real earning paths with guidance and support."
+    />
+
+    <meta
+      name="keywords"
+      content="student earning community, freelancing for students, content creation, digital skills, online income for students, GrowHub"
+    />
+
+    <meta name="author" content="GrowHub" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- =========================
+       OPEN GRAPH
+  ========================== -->
+    <meta property="og:title" content="GrowHub – From Student to Earner" />
+    <meta
+      property="og:description"
+      content="A student community to explore real earning paths, build skills, and grow together."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://growhub.in" />
+    <meta property="og:image" content="https://growhub.in/og-image.png" />
+
+    <!-- =========================
+       TWITTER
+  ========================== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GrowHub – Student Community" />
+    <meta
+      name="twitter:description"
+      content="Helping students explore freelancing, content creation, and real income paths."
+    />
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- =========================
+       FONTS
+  ========================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- =========================
+       TAILWIND CDN + CONFIG
+  ========================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              bg: "#0b0f14",
+              panel: "#111827",
+              card: "#0f172a",
+              accent: "#3b82f6",
+              muted: "#94a3b8",
+            },
+            fontFamily: {
+              heading: ["Space Grotesk", "sans-serif"],
+              body: ["IBM Plex Sans", "sans-serif"],
+              mono: ["IBM Plex Mono", "monospace"],
+            },
+            boxShadow: {
+              soft: "0 10px 40px rgba(0,0,0,0.4)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- =========================
+       STRUCTURED DATA (SCHEMA)
+  ========================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "GrowHub",
+        "description": "Student community for learning digital skills and earning online",
+        "url": "https://growhub.in"
+      }
+    </script>
+  </head>
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .nav-link {
+      color: #94a3b8;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #3b82f6;
+      border-radius: 2px;
+    }
+  </style>
+  <body class="bg-bg text-white font-sans antialiased overflow-x-hidden">
+    <!-- ================= HEADER ================= -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f14]/90 backdrop-blur border-b border-white/5 w-full px-6 overflow-x-hidden md:scale-10"
+    >
+      <div class="h-16 flex max-w-7xl mx-auto items-center justify-between">
+        <!-- Brand -->
+        <div class="flex items-center gap-2">
+          <!-- place a logo for this brand -->
+          <div class="w-8 h-8">
+            <img src="./images/logo.png" alt="logo" />
+          </div>
+
+          <a
+            href="#home"
+            class="md:ml-2 font-heading text-base md:text-2xl font-semibold text-white transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-400 hover:via-cyan-400 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent"
+          >
+            GrowHub
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav
+          class="hidden md:flex items-center gap-8 text-sm md:text-md text-slate-300"
+        >
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#roadmap" class="nav-link">Roadmap</a>
+          <a href="#domains" class="nav-link">Domains</a>
+          <a href="#testimonials" class="nav-link">Reviews</a>
+        </nav>
+
+        <!-- CTA -->
+        <a
+          href="#cta"
+          class="hidden md:inline-flex px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium"
+        >
+          Join
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="menuBtn"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 text-white transition"
+          aria-label="Toggle menu"
+        >
+          <span id="menuIcon">☰</span>
+        </button>
+      </div>
+
+      <!-- ================= MOBILE MENU ================= -->
+      <div
+        id="mobileMenu"
+        class="md:hidden hidden bg-[#0b0f14] border-t border-white/5 transition-all duration-300 ease-out"
+      >
+        <div class="px-6 py-6 space-y-5 font-body text-sm text-slate-300">
+          <a href="#home" class="block hover:text-white nav-link">Home</a>
+          <a href="#about" class="block hover:text-white nav-link">About</a>
+          <!-- roadmap -->
+          <a href="#roadmap" class="block hover:text-white nav-link">Roadmap</a>
+          <a href="#domains" class="block hover:text-white nav-link">Domains</a>
+          <a href="#testimonials" class="block hover:text-white nav-link"
+            >Reviews</a
+          >
+          <a href="#cta" class="block hover:text-white nav-link">Contact</a>
+
+          <a
+            href="#cta"
+            class="block text-center mt-4 px-4 py-2 rounded-lg bg-blue-600 text-white font-medium"
+          >
+            Join Community
+          </a>
+
+          <!-- Small trust text -->
+          <p class="text-xs text-slate-500 font-mono mt-4">
+            Trusted by students • Built for growth
+          </p>
+        </div>
+      </div>
+    </header>
+    <!-- =====================================================
+     MAIN
+===================================================== -->
+    <main class="pt-20">
+      <!-- ================= HERO SECTION ================= -->
+      <section
+        id="home"
+        class="relative min-h-screen flex items-center overflow-hidden"
+      >
+        <!-- Background Image Overlay -->
+        <div class="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            alt="Students learning and collaborating"
+            class="w-full h-full object-cover opacity-40"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-black/60"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 py-28 w-full">
+          <div
+            data-aos="fade-up"
+            class="w-full text-left sm:text-left lg:text-center space-y-8"
+          >
+            <!-- Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-mono text-slate-300 lg:mx-auto"
+            >
+              <span class="w-2 h-2 rounded-full bg-green-400"></span>
+              Trusted by students across India
+            </div>
+
+            <!-- Heading -->
+            <h1
+              class="font-heading text-4xl sm:text-5xl xl:text-6xl font-bold leading-tight"
+            >
+              Confused about earning?
+              <br />
+              <span
+                class="bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent"
+              >
+                Start the Right Way
+              </span>
+            </h1>
+
+            <!-- Description -->
+            <p class="font-body text-slate-300 max-w-2xl lg:mx-auto">
+              Learn real skills, explore proven income paths, and grow with a
+              community that supports you — without fake promises or shortcuts.
+            </p>
+
+            <!-- CTA -->
+            <div class="flex flex-col sm:flex-row gap-4 lg:justify-center">
+              <a
+                href="#who"
+                class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 transition text-white font-medium"
+              >
+                Explore the Community
+              </a>
+
+              <a
+                href="#roadmap"
+                class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-white/20 text-slate-200 hover:bg-white/5 transition"
+              >
+                How It Works
+              </a>
+            </div>
+
+            <!-- Trust Line -->
+            <p class="text-xs text-slate-400 font-mono lg:text-center">
+              Practical learning • Community support • No hype
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT GROWHUB ================= -->
+      <section id="about" class="relative py-28 bg-[#0e1625] scroll-mt-24">
+        <!-- Soft background -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent"
+        ></div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- LEFT: TEXT -->
+            <div data-aos="fade-right">
+              <h2
+                class="font-heading text-3xl sm:text-4xl font-semibold mb-6 bg-gradient-to-r from-slate-200 to-slate-400 bg-clip-text text-transparent"
+              >
+                About GrowHub
+              </h2>
+
+              <div class="space-y-6 font-body text-slate-300 leading-relaxed">
+                <p>
+                  GrowHub is a student-focused community built to bring clarity
+                  and structure to students exploring real-world earning paths.
+                </p>
+
+                <p>
+                  Many students feel lost not because they lack talent, but
+                  because they lack honest guidance and a clear starting point.
+                  GrowHub exists to solve that.
+                </p>
+
+                <p>
+                  Instead of pushing one direction, we help students explore
+                  multiple domains, build skills at their own pace, and grow
+                  with community support — without hype or unrealistic promises.
+                </p>
+              </div>
+
+              <!-- Subtle trust line -->
+              <p class="mt-8 font-mono text-xs text-slate-500">
+                Clarity first. Skills next. Growth follows.
+              </p>
+            </div>
+
+            <!-- RIGHT: IMAGE -->
+            <div data-aos="fade-left" class="relative">
+              <!-- Soft glow -->
+              <div
+                class="absolute -inset-4 bg-gradient-to-br from-blue-500/20 to-cyan-400/10 blur-3xl rounded-3xl"
+              ></div>
+
+              <!-- Image card -->
+              <div
+                class="relative bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-xl"
+              >
+                <!-- Replace with your own image if needed -->
+                <img
+                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+                  alt="Students learning together"
+                  class="w-full h-[380px] object-cover"
+                  loading="lazy"
+                />
+
+                <!-- Caption -->
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-slate-200 font-body"
+                >
+                  Built for students navigating real career choices.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WHO IS GROWHUB FOR ================= -->
+      <section id="who" class="relative py-28 bg-[#0b0f14]">
+        <!-- Subtle background gradient (very light) -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent"
+        ></div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+          <!-- Section Heading -->
+          <div class="max-w-3xl mx-auto text-center mb-20">
+            <h2
+              class="font-heading text-3xl sm:text-4xl font-semibold mb-4"
+              data-aos="fade-up"
+            >
+              Who is GrowHub for?
+            </h2>
+
+            <p
+              class="font-body text-slate-400"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              If you see yourself here, GrowHub is built for you.
+            </p>
+          </div>
+
+          <!-- Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Card 1 -->
+            <div
+              data-aos="fade-up"
+              class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition hover:border-blue-500/40"
+            >
+              <div class="mb-6 text-blue-400 text-3xl">🎓</div>
+
+              <h3 class="font-heading text-lg font-semibold mb-3">Students</h3>
+
+              <p class="font-body text-slate-400 text-sm leading-relaxed">
+                College students who want to earn side income without affecting
+                their studies.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              data-aos="fade-up"
+              data-aos-delay="100"
+              class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition hover:border-blue-500/40"
+            >
+              <div class="mb-6 text-emerald-400 text-3xl">💡</div>
+
+              <h3 class="font-heading text-lg font-semibold mb-3">Beginners</h3>
+
+              <p class="font-body text-slate-400 text-sm leading-relaxed">
+                People with zero experience who don’t know where to start but
+                want clarity.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+              data-aos="fade-up"
+              data-aos-delay="200"
+              class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition hover:border-blue-500/40"
+            >
+              <div class="mb-6 text-cyan-400 text-3xl">🚀</div>
+
+              <h3 class="font-heading text-lg font-semibold mb-3">
+                Creators & Hustlers
+              </h3>
+
+              <p class="font-body text-slate-400 text-sm leading-relaxed">
+                Those interested in content creation, freelancing, and digital
+                income paths.
+              </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition hover:border-blue-500/40"
+            >
+              <div class="mb-6 text-purple-400 text-3xl">🧭</div>
+
+              <h3 class="font-heading text-lg font-semibold mb-3">
+                Confused Earners
+              </h3>
+
+              <p class="font-body text-slate-400 text-sm leading-relaxed">
+                Tried many things, failed, and now need guidance and a clear
+                direction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================= 30 DAY ROADMAP ================= -->
+      <!-- ================= ROADMAP ================= -->
+      <section id="roadmap" class="py-28 bg-[#0e1625] scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-6">
+          <!-- Heading -->
+          <div class="text-center mb-20">
+            <h2
+              class="font-heading text-3xl sm:text-4xl font-semibold mb-4 text-accent/70"
+            >
+              Your First 30 Days at GrowHub
+            </h2>
+            <p class="text-slate-400">
+              This is not theory. This is how we grow together — step by step.
+            </p>
+          </div>
+
+          <!-- DESKTOP TIMELINE -->
+          <div class="hidden lg:block relative">
+            <div class="absolute top-6 left-0 right-0 h-px bg-white/10"></div>
+
+            <div class="grid grid-cols-4 gap-12 text-center">
+              <!-- Step -->
+              <div>
+                <div
+                  class="mx-auto mb-4 w-12 h-12 rounded-full border border-blue-400 text-blue-400 backdrop-blur-sm flex items-center justify-center font-mono"
+                >
+                  01
+                </div>
+                <h4 class="font-heading font-medium">Week 1 – Foundation</h4>
+                <p class="text-sm text-slate-400 mt-2">
+                  Understand mindset and explore paths.
+                </p>
+              </div>
+
+              <div>
+                <div
+                  class="mx-auto mb-4 w-12 h-12 rounded-full border border-emerald-400 text-emerald-400 backdrop-blur-sm flex items-center justify-center font-mono"
+                >
+                  02
+                </div>
+                <h4 class="font-heading font-medium">
+                  Week 2 – Skill Building
+                </h4>
+                <p class="text-sm text-slate-400 mt-2">
+                  Learn one skill with daily tasks.
+                </p>
+              </div>
+
+              <div>
+                <div
+                  class="mx-auto mb-4 w-12 h-12 rounded-full border border-cyan-400 text-cyan-400 backdrop-blur-sm flex items-center justify-center font-mono"
+                >
+                  03
+                </div>
+                <h4 class="font-heading font-medium">
+                  Week 3 – Implementation
+                </h4>
+                <p class="text-sm text-slate-400 mt-2">
+                  Apply skills in real scenarios.
+                </p>
+              </div>
+
+              <div>
+                <div
+                  class="mx-auto mb-4 w-12 h-12 rounded-full border border-purple-400 text-purple-400 backdrop-blur-sm flex items-center justify-center font-mono"
+                >
+                  04
+                </div>
+                <h4 class="font-heading font-medium">Week 4 – Monetization</h4>
+                <p class="text-sm text-slate-400 mt-2">
+                  Improve, fix, and scale what works.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOBILE VERSION -->
+          <!-- MOBILE TIMELINE (PROPER UX) -->
+          <div class="lg:hidden relative mt-16">
+            <!-- Vertical line -->
+            <div class="absolute left-4 top-0 bottom-0 w-px bg-white/10"></div>
+
+            <div class="space-y-12">
+              <!-- Step 1 -->
+              <div class="relative flex gap-6">
+                <div class="relative z-10">
+                  <div
+                    class="w-8 h-8 rounded-full border border-blue-400 text-blue-400 font-mono text-sm flex items-center justify-center bg-[#0e1625]"
+                  >
+                    01
+                  </div>
+                </div>
+
+                <div class="pt-1">
+                  <h4 class="font-heading font-medium text-white">
+                    Week 1 – Foundation
+                  </h4>
+                  <p class="text-sm text-slate-400 mt-1">
+                    Understand money mindset, explore earning paths, and choose
+                    what suits you.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="relative flex gap-6">
+                <div class="relative z-10">
+                  <div
+                    class="w-8 h-8 rounded-full border border-emerald-400 text-emerald-400 font-mono text-sm flex items-center justify-center bg-[#0e1625]"
+                  >
+                    02
+                  </div>
+                </div>
+
+                <div class="pt-1">
+                  <h4 class="font-heading font-medium text-white">
+                    Week 2 – Skill Building
+                  </h4>
+                  <p class="text-sm text-slate-400 mt-1">
+                    Learn one income skill with small daily tasks and community
+                    guidance.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="relative flex gap-6">
+                <div class="relative z-10">
+                  <div
+                    class="w-8 h-8 rounded-full border border-cyan-400 text-cyan-400 font-mono text-sm flex items-center justify-center bg-[#0e1625]"
+                  >
+                    03
+                  </div>
+                </div>
+
+                <div class="pt-1">
+                  <h4 class="font-heading font-medium text-white">
+                    Week 3 – Implementation
+                  </h4>
+                  <p class="text-sm text-slate-400 mt-1">
+                    Apply skills in the real world. Create profiles, content, or
+                    offers.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="relative flex gap-6">
+                <div class="relative z-10">
+                  <div
+                    class="w-8 h-8 rounded-full border border-purple-400 text-purple-400 font-mono text-sm flex items-center justify-center bg-[#0e1625]"
+                  >
+                    04
+                  </div>
+                </div>
+
+                <div class="pt-1">
+                  <h4 class="font-heading font-medium text-white">
+                    Week 4 – Monetization
+                  </h4>
+                  <p class="text-sm text-slate-400 mt-1">
+                    Improve what works, fix mistakes, and start scaling step by
+                    step.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================= DOMAINS WE COVER ================= -->
+      <section id="domains" class="relative py-28 bg-[#0b0f14]">
+        <!-- Soft background wash -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.015] to-transparent"
+        ></div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+          <!-- Section Heading -->
+          <div class="max-w-3xl mx-auto text-center mb-16">
+            <h2
+              class="font-heading text-3xl sm:text-4xl font-semibold mb-4 bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent"
+              data-aos="fade-up"
+            >
+              Domains We Help Students Earn From
+            </h2>
+
+            <p
+              class="font-body text-slate-400"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              Explore real-world income paths. Click a domain to see how it
+              works.
+            </p>
+          </div>
+
+          <!-- Tags Container (Dynamic) -->
+          <div
+            id="domainTags"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <!-- JS will render here -->
+          </div>
+        </div>
+      </section>
+      <!-- ================= DOMAIN MODAL ================= -->
+      <div
+        id="domainModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm"
+      >
+        <div
+          class="relative w-full max-w-lg mx-4 rounded-2xl bg-[#0f172a] border border-white/10 shadow-2xl"
+          data-aos="zoom-in"
+        >
+          <!-- Close Button -->
+          <button
+            id="closeDomainModal"
+            class="absolute top-4 right-4 items-center bg-black/60 rounded-full px-3 py-2 text-slate-200 hover:text-white"
+            aria-label="Close"
+          >
+            <span>✕</span>
+          </button>
+
+          <!-- Image -->
+          <div class="h-44 w-full overflow-hidden rounded-t-2xl">
+            <img
+              id="domainModalImage"
+              src=""
+              alt=""
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 space-y-4">
+            <h3
+              id="domainModalTitle"
+              class="font-heading text-xl font-semibold"
+            ></h3>
+
+            <p
+              id="domainModalDesc"
+              class="font-body text-slate-400 text-sm leading-relaxed"
+            ></p>
+
+            <ul
+              id="domainModalPoints"
+              class="list-disc list-inside text-sm text-slate-300 space-y-1"
+            ></ul>
+
+            <!-- Mini CTAs -->
+            <div class="flex gap-3 pt-4">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfH9C5b-DtYVK3UcOJWwlJALVuCwhLn006Q3E-cr9PWvxQdlw/viewform"
+                class="px-4 py-2 rounded-lg bg-cyan-400/70 hover:bg-cyan-500 transition text-sm font-medium"
+              >
+                Start Learning
+              </a>
+              <a
+                href="#cta"
+                onclick="closeDomainModal()"
+                class="px-4 py-2 rounded-lg border border-white/20 hover:bg-white/5 transition text-sm"
+              >
+                Join Community (Free)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TESTIMONIALS ================= -->
+      <section id="testimonials" class="relative py-28 bg-[#0e1625]">
+        <!-- Soft background wash -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-transparent"
+        ></div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+          <!-- Heading -->
+          <div class="max-w-3xl mx-auto text-center mb-20">
+            <h2
+              class="font-heading text-3xl sm:text-4xl font-semibold mb-4"
+              data-aos="fade-up"
+            >
+              What Our Members Say
+            </h2>
+
+            <p
+              class="font-body text-slate-400"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              Real feedback from students who found clarity and direction.
+            </p>
+          </div>
+
+          <!-- Testimonials Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Testimonial 1 -->
+            <div
+              data-aos="fade-up"
+              class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-between"
+            >
+              <p class="font-body text-slate-300 text-sm leading-relaxed">
+                “This session gave me clarity I never had before. I finally know
+                what to focus on instead of trying everything.”
+              </p>
+
+              <div class="mt-6 flex items-center justify-between">
+                <div>
+                  <p class="font-heading text-sm font-medium text-slate-200">
+                    Anu
+                  </p>
+                  <p class="text-xs text-slate-500">
+                    College Student · GrowHub Member
+                  </p>
+                </div>
+
+                <span class="text-xs font-mono text-emerald-400">
+                  Verified
+                </span>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div
+              data-aos="fade-up"
+              data-aos-delay="100"
+              class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-between"
+            >
+              <p class="font-body text-slate-300 text-sm leading-relaxed">
+                “I stopped jumping between ideas. GrowHub helped me choose one
+                path and start taking action calmly.”
+              </p>
+
+              <div class="mt-6 flex items-center justify-between">
+                <div>
+                  <p class="font-heading text-sm font-medium text-slate-200">
+                    Rahul
+                  </p>
+                  <p class="text-xs text-slate-500">
+                    Beginner · GrowHub Member
+                  </p>
+                </div>
+
+                <span class="text-xs font-mono text-emerald-400">
+                  Verified
+                </span>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div
+              data-aos="fade-up"
+              data-aos-delay="200"
+              class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-between"
+            >
+              <p class="font-body text-slate-300 text-sm leading-relaxed">
+                “The community support matters. Seeing others learn and grow
+                kept me consistent and confident.”
+              </p>
+
+              <div class="mt-6 flex items-center justify-between">
+                <div>
+                  <p class="font-heading text-sm font-medium text-slate-200">
+                    Karthik
+                  </p>
+                  <p class="text-xs text-slate-500">Student · GrowHub Member</p>
+                </div>
+
+                <span class="text-xs font-mono text-emerald-400">
+                  Verified
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom trust line -->
+          <p
+            class="mt-12 text-center text-xs text-slate-500 font-body"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            More stories are shared inside the GrowHub community.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= FOUNDER STORY ================= -->
+      <section id="founder" class="relative py-28 bg-[#0b0f14]">
+        <!-- Soft background texture -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.015] to-transparent"
+        ></div>
+
+        <div class="relative max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- TEXT CONTENT -->
+            <div data-aos="fade-right">
+              <h2 class="font-heading text-3xl sm:text-4xl font-semibold mb-6">
+                Meet the Founder
+              </h2>
+
+              <div
+                class="space-y-5 font-body text-slate-400 leading-relaxed text-md"
+              >
+                <p>
+                  I’m <span class="text-slate-200 font-medium">Oviya</span>, a
+                  college student just like you. I was confused, tried many
+                  things, failed, and felt lost.
+                </p>
+
+                <p>
+                  I saw many students struggling — not because they lacked
+                  talent, but because they lacked clarity and honest guidance.
+                </p>
+
+                <p>
+                  GrowHub was created to make earning simple, practical, and
+                  honest for students — without fake promises or shortcuts.
+                </p>
+
+                <p>
+                  We don’t grow alone here.
+                  <span class="text-slate-200 font-medium">
+                    We grow together, step by step.
+                  </span>
+                </p>
+              </div>
+
+              <!-- Signature Line -->
+              <p class="mt-8 font-mono text-xs text-slate-500">
+                Believe. Build. Become.
+              </p>
+            </div>
+
+            <!-- IMAGE / VISUAL -->
+            <div data-aos="fade-left" class="relative">
+              <!-- Glow -->
+              <div
+                class="absolute -inset-4 bg-gradient-to-br from-blue-500/20 to-cyan-400/10 blur-3xl rounded-3xl overflow-hidden"
+              ></div>
+
+              <!-- Image Card -->
+              <div
+                class="relative bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-xl"
+              >
+                <!-- Replace src with founder image -->
+                <img
+                  src="./images/profile.jpg"
+                  alt="Founder of GrowHub"
+                  class="w-full h-[420px] object-cover"
+                  loading="lazy"
+                />
+
+                <!-- Caption -->
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-slate-200 font-body"
+                >
+                  Built by a student, for students.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================= CTA SECTION ================= -->
+      <section id="cta" class="relative py-28 bg-[#0e1625] scroll-mt-24">
+        <!-- Subtle background -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-transparent"
+        ></div>
+
+        <div class="relative max-w-6xl mx-auto px-6 text-center">
+          <!-- Heading -->
+          <h2
+            class="font-heading text-3xl sm:text-4xl font-semibold mb-6"
+            data-aos="fade-up"
+          >
+            Ready to Start Your Journey?
+          </h2>
+
+          <!-- Sub text -->
+          <p
+            class="font-body text-slate-400 max-w-2xl mx-auto mb-10"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Join a student community focused on clarity, skills, and real
+            progress — without pressure or false promises.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <!-- Community -->
+            <a
+              href="https://whatsapp.com/channel/0029Vb6fLky6LwHsvk5tcV00"
+              target="_blank"
+              class="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 transition text-white font-medium"
+            >
+              <!-- WhatsApp SVG -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.04 2C6.57 2 2.1 6.47 2.1 11.94c0 1.99.52 3.93 1.52 5.64L2 22l4.56-1.6a9.94 9.94 0 005.48 1.6c5.47 0 9.94-4.47 9.94-9.94C21.98 6.47 17.51 2 12.04 2z"
+                />
+              </svg>
+              Join GrowHub Community (Free)
+            </a>
+
+            <!-- Live Session -->
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfH9C5b-DtYVK3UcOJWwlJALVuCwhLn006Q3E-cr9PWvxQdlw/viewform"
+              target="_blank"
+              class="inline-flex items-center gap-2 px-7 py-3 rounded-xl border border-white/20 hover:bg-white/5 transition text-slate-200"
+            >
+              <!-- Calendar SVG -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2H7z"
+                />
+              </svg>
+              Attend Live Session
+            </a>
+
+            <!-- 1-to-1 -->
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdaGFRchOqh7xr-8DQBCKVOISL1wyv_Swg-O4xk9YKIVzbPoA/viewform"
+              target="_blank"
+              class="inline-flex items-center gap-2 px-7 py-3 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:bg-white/5 transition"
+            >
+              <!-- User SVG -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"
+                />
+              </svg>
+              Book 1-to-1 (₹99)
+            </a>
+          </div>
+
+          <!-- Trust Stats -->
+          <div
+            class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div>
+              <p class="font-heading text-2xl font-semibold text-white">
+                1,700+
+              </p>
+              <p class="text-xs font-body text-slate-500">Community Members</p>
+            </div>
+
+            <div>
+              <p class="font-heading text-2xl font-semibold text-white">7+</p>
+              <p class="text-xs font-body text-slate-500">Live Sessions</p>
+            </div>
+
+            <div>
+              <p class="font-heading text-2xl font-semibold text-white">8+</p>
+              <p class="text-xs font-body text-slate-500">Earning Domains</p>
+            </div>
+
+            <div>
+              <p class="font-heading text-2xl font-semibold text-white">100%</p>
+              <p class="text-xs font-body text-slate-500">Practical Learning</p>
+            </div>
+          </div>
+
+          <!-- Final reassurance -->
+          <p
+            class="mt-12 text-xs font-body text-slate-500"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            No spam • No fake promises • Leave anytime
+          </p>
+
+          <!-- Contact Quick Links -->
+          <div
+            class="mt-10 flex flex-wrap justify-center gap-6 text-sm text-slate-400"
+            data-aos="fade-up"
+            data-aos-delay="500"
+          >
+            <a
+              href="mailto:growhub.elite@gmail.com"
+              class="hover:text-white transition"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                ></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+
+            <a
+              href="https://www.instagram.com/growhub.elite"
+              target="_blank"
+              class="hover:text-pink-700 transition"
+            >
+              <svg
+                xmlns="www.w3.org"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path
+                  d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                ></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <a
+              href="https://chat.whatsapp.com/HO5Pl3jLNl78bly6IVkU5m"
+              target="_blank"
+              class="hover:text-green-700 transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-6 h-6"
+                xmlns="www.w3.org"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12.012 2c-5.508 0-9.987 4.479-9.987 9.987 0 1.763.46 3.42 1.262 4.86L2 22l5.314-1.395a9.917 9.917 0 004.698 1.186h.005c5.507 0 9.986-4.479 9.986-9.987 0-2.67-1.04-5.18-2.924-7.065A9.925 9.925 0 0012.012 2zm5.47 14.02c-.3.84-1.502 1.532-2.07 1.637-.53.099-1.214.162-3.642-.84-3.08-1.268-5.07-4.401-5.223-4.604-.153-.203-1.222-1.626-1.222-3.1 0-1.474.773-2.197 1.048-2.494.275-.297.6-.372.8-.372l.574.005c.182.008.423-.069.664.512.248.599.847 2.07.92 2.219.074.149.123.322.025.52-.099.198-.149.322-.297.496-.149.173-.313.387-.446.52-.149.148-.305.31-.132.61.174.298.773 1.275 1.66 2.065.14.124.96.86 2.078 1.347.347.151.554.126.76-.112.207-.238.892-1.04 1.132-1.399.24-.359.48-.298.81-.174.33.124 2.096 1.026 2.458 1.211.362.185.603.275.69.424.088.148.088.86-.213 1.7z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="relative bg-[#0b0f14] border-t border-white/5">
+      <!-- Soft background wash -->
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 pt-20 pb-10">
+        <!-- Top Footer -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <!-- Brand -->
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8">
+                <img src="./images/logo.png" alt="logo" />
+              </div>
+              <span
+                class="font-heading font-semibold text-lg transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-400 hover:via-cyan-400 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent"
+              >
+                GrowHub
+              </span>
+            </div>
+
+            <p
+              class="font-body text-sm text-slate-400 leading-relaxed max-w-xs"
+            >
+              A student community focused on clarity, skills, and honest earning
+              paths. Built by students, for students.
+            </p>
+
+            <p class="mt-4 font-mono text-xs text-slate-500">
+              Believe. Build. Become.
+            </p>
+          </div>
+
+          <!-- Navigation -->
+          <div>
+            <h4 class="font-heading text-sm font-medium mb-4 text-slate-200">
+              Navigate
+            </h4>
+
+            <ul class="space-y-2 text-sm font-body text-slate-400">
+              <li>
+                <a href="#home" class="hover:text-white transition">Home</a>
+              </li>
+              <li>
+                <a href="#about" class="hover:text-white transition"
+                  >Who is GrowHub for?</a
+                >
+              </li>
+              <li>
+                <a href="#roadmap" class="hover:text-white transition"
+                  >30-Day Roadmap</a
+                >
+              </li>
+              <li>
+                <a href="#domains" class="hover:text-white transition"
+                  >Domains</a
+                >
+              </li>
+              <li>
+                <a href="#testimonials" class="hover:text-white transition"
+                  >Testimonials</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Community -->
+          <div>
+            <h4 class="font-heading text-sm font-medium mb-4 text-slate-200">
+              Community
+            </h4>
+
+            <ul class="space-y-2 text-sm font-body text-slate-400">
+              <li>
+                <a
+                  href="https://whatsapp.com/channel/0029Vb6fLky6LwHsvk5tcV00"
+                  target="_blanks"
+                  class="hover:text-white transition"
+                  >Join Community (Free)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSfH9C5b-DtYVK3UcOJWwlJALVuCwhLn006Q3E-cr9PWvxQdlw/viewform"
+                  target="_blank"
+                  class="hover:text-white transition"
+                  >Live Sessions</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSdaGFRchOqh7xr-8DQBCKVOISL1wyv_Swg-O4xk9YKIVzbPoA/viewform"
+                  target="_blank"
+                  class="hover:text-white transition"
+                  >1-to-1 Guidance</a
+                >
+              </li>
+              <li>
+                <a href="#founder" class="hover:text-white transition"
+                  >Founder</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact / Trust -->
+          <div>
+            <h4 class="font-heading text-sm font-medium mb-4 text-slate-200">
+              Contact
+            </h4>
+
+            <ul class="space-y-3 text-sm font-body text-slate-400">
+              <!-- Email -->
+              <li class="flex items-center gap-3">
+                <!-- Mail Icon -->
+                <svg
+                  class="w-4 h-4 text-slate-500"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M2 4a2 2 0 012-2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 0l8 5 8-5H4zm16 16V7.24l-8 5-8-5V20h16z"
+                  />
+                </svg>
+
+                <a
+                  href="mailto:growhub.elite@gmail.com"
+                  class="hover:text-white transition"
+                >
+                  growhub.elite@gmail.com
+                </a>
+              </li>
+
+              <!-- WhatsApp -->
+              <li class="flex items-center gap-3">
+                <!-- WhatsApp Icon -->
+                <svg
+                  class="w-4 h-4 text-slate-500"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12.04 2C6.57 2 2.1 6.47 2.1 11.94c0 1.99.52 3.93 1.52 5.64L2 22l4.56-1.6a9.94 9.94 0 005.48 1.6c5.47 0 9.94-4.47 9.94-9.94C21.98 6.47 17.51 2 12.04 2z"
+                  />
+                </svg>
+
+                <a
+                  href="https://chat.whatsapp.com/HO5Pl3jLNl78bly6IVkU5m"
+                  target="_blank"
+                  class="hover:text-white transition"
+                >
+                  WhatsApp Community
+                </a>
+              </li>
+
+              <!-- Instagram -->
+              <li class="flex items-center gap-3">
+                <!-- Instagram Icon -->
+                <svg
+                  class="w-4 h-4 text-slate-500"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.9a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z"
+                  />
+                </svg>
+
+                <a
+                  href="https://www.instagram.com/growhub.elite"
+                  target="_blank"
+                  class="hover:text-white transition"
+                >
+                  Instagram
+                </a>
+              </li>
+            </ul>
+
+            <!-- Trust Note -->
+            <p class="mt-6 text-xs font-body text-slate-500 leading-relaxed">
+              No spam. No fake promises. Leave anytime.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div
+          class="mt-16 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <!-- Left -->
+          <p class="text-sm font-body text-slate-500">
+            © <span id="year"></span> GrowHub. All rights reserved.
+          </p>
+
+          <!-- Center (Design Credit) -->
+          <p class="text-sm font-body text-slate-500">
+            Designed & Developed by
+            <a
+              href="https://sheik4705.github.io/portfolio2/"
+              target="_blank"
+              class="text-slate-300 font-medium hover:text-cyan-400 hover:font-semibold"
+              >Arif</a
+            >
+          </p>
+
+          <!-- Right -->
+          <div class="flex gap-4 text-sm font-body text-slate-500">
+            <a href="#" class="hover:text-white transition">Privacy Policy</a>
+            <a href="#" class="hover:text-white transition">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Dynamic Year -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <!-- =====================================================
+     APP JS (INLINE FOR NOW)
+===================================================== -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="./app.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        duration: 900,
+        easing: "ease-out-cubic",
+      });
+    </script>
+  </body>
+</html>
